@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.android_first_tutorial_with_kotlin.R
+import com.example.android_first_tutorial_with_kotlin.models.Product
 import com.example.android_first_tutorial_with_kotlin.screens.ui_components.BottomNavBar
 
 @Preview(showBackground = true, showSystemUi = true)
@@ -93,7 +94,19 @@ fun HomeScreen() {
                 contentDescription = "Home banner",
             )
 
+            Spacer(modifier = Modifier.height(16.dp))
+
             HomeScreenCategories()
+
+            val products = listOf(
+                Product(1, "Espresso", "Strong and Rich", 500.00, R.drawable.espresso),
+                Product(2, "Latte", "Smooth and creamy", 600.00, R.drawable.latte),
+                Product(3, "Cappuccino", "With chocolate", 400.00, R.drawable.cappucino),
+                Product(4, "Mocha", "With cocoa flavor", 700.00, R.drawable.mocha),
+                Product(5, "Macchiato", "Bold and milky", 450.00, R.drawable.macchiato),
+                Product(6, "Flat White", "Velvety smooth", 700.00, R.drawable.flatwhite),
+                Product(7, "Iced Mocha", "Refreshing and rich", 480.00, R.drawable.icedmocha)
+            )
 
         }
 

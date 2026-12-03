@@ -13,7 +13,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.android_first_tutorial_with_kotlin.ui.theme.IvoryWhite
+import com.example.android_first_tutorial_with_kotlin.ui.theme.LightBrown
+import com.example.android_first_tutorial_with_kotlin.ui.theme.LightGray
 
 @Composable
 fun CategoryChip(
@@ -23,16 +28,18 @@ fun CategoryChip(
 ) {
     Box(
         modifier = Modifier
-            .height(32.dp) // Changed fixed width to dynamic width so "All Coffees" doesn't wrap/clip
+            .width(90.dp)
+            .height(30.dp)
             .clip(RoundedCornerShape(6.dp))
-            .background(if (isSelected) Color(0xFFC67C4E) else Color(0xFFEDEDED)) // Visual feedback for selection
             .clickable { onSelected() }
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+            .background(color = if(isSelected) LightBrown else LightGray.copy(alpha = 0.6f)),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
-            color = if (isSelected) Color.White else Color.Black
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1
         )
     }
 }

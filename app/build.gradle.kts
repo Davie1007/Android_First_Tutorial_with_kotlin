@@ -6,7 +6,9 @@ plugins {
 android {
     namespace = "com.example.android_first_tutorial_with_kotlin"
     compileSdk {
-        version = release(37)
+        version = release(37){
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {

@@ -19,7 +19,7 @@ fun HomeScreenCategories() {
 
     LazyRow(
         modifier = Modifier.padding(horizontal = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp) // Adds spacing between chips
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(items = categories) { category ->
             CategoryChip(
