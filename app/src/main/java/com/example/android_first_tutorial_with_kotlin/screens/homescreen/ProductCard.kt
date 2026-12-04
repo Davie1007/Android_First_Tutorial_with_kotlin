@@ -11,10 +11,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -22,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -42,7 +46,8 @@ fun ProductCard(
 
     Card(
         modifier = modifier.fillMaxWidth().padding(8.dp),
-        shape = RoundedCornerShape(16.dp)
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.LightGray.copy(0.6f)),
     ){
         Column(
             modifier = Modifier.padding(8.dp)
@@ -51,11 +56,30 @@ fun ProductCard(
                 modifier = Modifier.fillMaxWidth().height(160.dp)
             ){
                 Image(
-                    painter = painterResource(R.drawable.flatwhite),
+                    painter = painterResource(product.imageRes),
                     contentDescription = "Product Image",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(24.dp))
                 )
+
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(8.dp)
+                        .background(
+                            color = IvoryWhite.copy(alpha = 0.85f),
+                            shape = CircleShape
+                        )
+                        .padding(6.dp)
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.heart),
+                        contentDescription = "Add to favorite",
+                        tint = LightBrown, // Ensures high contrast against IvoryWhite
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+
             }
 
             Spacer(modifier = Modifier.height(8.dp))
