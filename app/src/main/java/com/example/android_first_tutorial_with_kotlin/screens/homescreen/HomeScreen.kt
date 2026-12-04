@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Icon
@@ -107,6 +106,8 @@ fun HomeScreen() {
                 Product(6, "Flat White", "Velvety smooth", 700.00, R.drawable.flatwhite),
                 Product(7, "Iced Mocha", "Refreshing and rich", 480.00, R.drawable.icedmocha)
             )
+
+            ProductsGrid(products = products)
 
         }
 

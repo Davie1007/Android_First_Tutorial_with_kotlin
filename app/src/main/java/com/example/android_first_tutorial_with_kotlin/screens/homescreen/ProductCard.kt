@@ -11,11 +11,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -30,26 +28,27 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.android_first_tutorial_with_kotlin.R
-import com.example.android_first_tutorial_with_kotlin.ui.theme.CreamBeige
+import com.example.android_first_tutorial_with_kotlin.models.Product
 import com.example.android_first_tutorial_with_kotlin.ui.theme.IvoryWhite
 import com.example.android_first_tutorial_with_kotlin.ui.theme.LightBrown
 
-@Preview(showBackground = true)
 @Composable
-fun ProductCard() {
+fun ProductCard(
+    product: Product,
+    modifier: Modifier = Modifier
+) {
 
     Card(
-        modifier = Modifier.width(300.dp).padding(8.dp),
+        modifier = modifier.fillMaxWidth().padding(8.dp),
         shape = RoundedCornerShape(16.dp)
     ){
         Column(
             modifier = Modifier.padding(8.dp)
         ) {
             Box(
-                modifier = Modifier.fillMaxWidth().height(250.dp)
+                modifier = Modifier.fillMaxWidth().height(160.dp)
             ){
                 Image(
                     painter = painterResource(R.drawable.flatwhite),
@@ -62,7 +61,7 @@ fun ProductCard() {
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Coffee name",
+                text = product.name,
                 style = MaterialTheme.typography.titleMedium.copy(
                     color = Color.Black,
                     fontWeight = FontWeight.SemiBold
@@ -72,7 +71,7 @@ fun ProductCard() {
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
-                text = "Coffee Description",
+                text = product.description,
                 style = MaterialTheme.typography.bodySmall.copy(
                     color = Color.Gray,
                 ),
@@ -88,7 +87,7 @@ fun ProductCard() {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Product Price",
+                    text = "Ksh.${product.price}",
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
                         color = LightBrown
