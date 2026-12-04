@@ -1,4 +1,4 @@
-package com.example.android_first_tutorial_with_kotlin.screens.homescreen
+package com.example.android_first_tutorial_with_kotlin.presentation.screens.homescreen
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,12 +15,18 @@ import com.example.android_first_tutorial_with_kotlin.models.Product
 
 @Composable
 fun ProductsGrid(
-    products: List<Product>
+    products: List<Product>,
+    topContent: @Composable () -> Unit,
 ) {
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(8.dp)
     ) {
+
+        item{
+            topContent()
+        }
+
         items(products.chunked(2)){ rowItems ->
 
             Row(

@@ -1,6 +1,5 @@
-package com.example.android_first_tutorial_with_kotlin.ui.theme
+package com.example.android_first_tutorial_with_kotlin.presentation.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme

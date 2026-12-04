@@ -1,4 +1,4 @@
-package com.example.android_first_tutorial_with_kotlin.ui.theme
+package com.example.android_first_tutorial_with_kotlin.presentation.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

@@ -1,4 +1,4 @@
-package com.example.android_first_tutorial_with_kotlin.screens.homescreen
+package com.example.android_first_tutorial_with_kotlin.presentation.screens.homescreen
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.android_first_tutorial_with_kotlin.R
 import com.example.android_first_tutorial_with_kotlin.models.Product
-import com.example.android_first_tutorial_with_kotlin.screens.ui_components.BottomNavBar
+import com.example.android_first_tutorial_with_kotlin.presentation.ui_components.BottomNavBar
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
@@ -62,40 +62,7 @@ fun HomeScreen() {
                 .fillMaxSize().
                 padding(16.dp).padding(innerPadding)
         ){
-            Text(
-                text = "Location",
-                color = Color.Gray,
-                fontSize =  14.sp
-            )
 
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text=location,
-                    color=Color.White,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 16.sp
-                )
-                Icon(imageVector = Icons.Default.KeyboardArrowDown, contentDescription = "Change Location", tint = Color.White )
-            }
-
-            Spacer(modifier = Modifier.height(30.dp))
-
-            SearchBar()
-
-            Spacer(modifier = Modifier.height(30.dp))
-
-            Image(
-                painter = painterResource(R.drawable.promo),
-                contentDescription = "Home banner",
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            HomeScreenCategories()
 
             val products = listOf(
                 Product(1, "Espresso", "Strong and Rich", 500.00, R.drawable.espresso),
@@ -107,7 +74,42 @@ fun HomeScreen() {
                 Product(7, "Iced Mocha", "Refreshing and rich", 480.00, R.drawable.icedmocha)
             )
 
-            ProductsGrid(products = products)
+            ProductsGrid(products = products){
+                Text(
+                    text = "Location",
+                    color = Color.Gray,
+                    fontSize =  14.sp
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text=location,
+                        color=Color.White,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 16.sp
+                    )
+                    Icon(imageVector = Icons.Default.KeyboardArrowDown, contentDescription = "Change Location", tint = Color.White )
+                }
+
+                Spacer(modifier = Modifier.height(30.dp))
+
+                SearchBar()
+
+                Spacer(modifier = Modifier.height(30.dp))
+
+                Image(
+                    painter = painterResource(R.drawable.promo),
+                    contentDescription = "Home banner",
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                HomeScreenCategories()
+            }
 
         }
 

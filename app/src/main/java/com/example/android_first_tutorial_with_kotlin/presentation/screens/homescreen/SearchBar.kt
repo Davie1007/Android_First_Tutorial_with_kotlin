@@ -1,4 +1,4 @@
-package com.example.android_first_tutorial_with_kotlin.screens.homescreen
+package com.example.android_first_tutorial_with_kotlin.presentation.screens.homescreen
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
@@ -27,7 +27,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.android_first_tutorial_with_kotlin.R
-import com.example.android_first_tutorial_with_kotlin.ui.theme.CoffeeBrown
+import com.example.android_first_tutorial_with_kotlin.presentation.theme.CoffeeBrown
 
 @Preview
 @Composable

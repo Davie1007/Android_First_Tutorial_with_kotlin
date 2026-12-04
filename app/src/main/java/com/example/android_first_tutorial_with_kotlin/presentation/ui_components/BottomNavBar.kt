@@ -1,4 +1,4 @@
-package com.example.android_first_tutorial_with_kotlin.screens.ui_components
+package com.example.android_first_tutorial_with_kotlin.presentation.ui_components
 
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -15,7 +15,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.android_first_tutorial_with_kotlin.R
-import com.example.android_first_tutorial_with_kotlin.ui.theme.LightBrown
+import com.example.android_first_tutorial_with_kotlin.presentation.theme.LightBrown
 
 @Preview(showBackground = true)
 @Composable

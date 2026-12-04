@@ -1,4 +1,4 @@
-package com.example.android_first_tutorial_with_kotlin.screens.homescreen
+package com.example.android_first_tutorial_with_kotlin.presentation.screens.homescreen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding

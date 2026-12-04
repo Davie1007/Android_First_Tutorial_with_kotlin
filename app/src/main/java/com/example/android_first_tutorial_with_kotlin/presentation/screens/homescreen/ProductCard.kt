@@ -1,4 +1,4 @@
-package com.example.android_first_tutorial_with_kotlin.screens.homescreen
+package com.example.android_first_tutorial_with_kotlin.presentation.screens.homescreen
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -25,7 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -35,8 +34,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.android_first_tutorial_with_kotlin.R
 import com.example.android_first_tutorial_with_kotlin.models.Product
-import com.example.android_first_tutorial_with_kotlin.ui.theme.IvoryWhite
-import com.example.android_first_tutorial_with_kotlin.ui.theme.LightBrown
+import com.example.android_first_tutorial_with_kotlin.presentation.theme.IvoryWhite
+import com.example.android_first_tutorial_with_kotlin.presentation.theme.LightBrown
 
 @Composable
 fun ProductCard(
@@ -47,7 +46,7 @@ fun ProductCard(
     Card(
         modifier = modifier.fillMaxWidth().padding(8.dp),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.LightGray.copy(0.6f)),
+        colors = CardDefaults.cardColors(containerColor = Color.LightGray),
     ){
         Column(
             modifier = Modifier.padding(8.dp)
